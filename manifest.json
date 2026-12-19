@@ -1,0 +1,13 @@
+{
+  "name": "Block Sites",
+  "description": "Block sites from going into the search bar using regex-based patterns (or just the site name).",
+  "version": "0.1",
+  "manifest_version": 3,
+  "action": {
+    "default_popup": "pages/action.html",
+    "default_icon":  "assets/favicon.png"
+  },
+  "permissions": [
+    "storage"
+  ]
+}
