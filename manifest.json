@@ -3,11 +3,16 @@
   "description": "Block sites from going into the search bar, as well as other quality of life options.",
   "version": "0.1",
   "manifest_version": 3,
+  "permissions": [
+    "declarativeNetRequest",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background-scripts/main.js",
+    "type": "module"
+  },
   "action": {
     "default_popup": "pages/action.html",
     "default_icon":  "assets/favicon.png"
-  },
-  "permissions": [
-    "storage"
-  ]
+  }
 }
