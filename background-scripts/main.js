@@ -1,5 +1,5 @@
 async function blockSites(urls) {
-  const old_rules = await browser.declarativeNetRequest.getDynamicRules();
+  const old_rules = await chrome.declarativeNetRequest.getDynamicRules();
   const old_ids = old_rules.map(rule => rule.id);
   let rules = [];
 
@@ -15,10 +15,15 @@ async function blockSites(urls) {
     });
   }
 
-  await chrome.declarativeNetRequest.updateDynamicRules({
-    removeRuleIds: old_ids,
-    addRules: rules
-  });
+  if (rules.length !== 0)
+    await chrome.declarativeNetRequest.updateDynamicRules({
+      removeRuleIds: old_ids,
+      addRules: rules
+    });
+  else
+    await chrome.declarativeNetRequest.updateDynamicRules({
+      removeRuleIds: old_ids
+    });
 }
 
 chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
@@ -28,10 +33,22 @@ chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
       break;
 
     case "get-block-list":
-      const old_rules = await browser.declarativeNetRequest.getDynamicRules();
+      const old_rules = await chrome.declarativeNetRequest.getDynamicRules();
       const urls = old_rules.map(rule => rule.condition.regexFilter);
       sendResponse(urls);
       break;
   }
   return true;
+});
+
+chrome.webNavigation.onHistoryStateUpdated.addListener(async (page) => {
+  if (page.frameId !== 0) return;
+
+  const rules = await chrome.declarativeNetRequest.getDynamicRules();
+  for (const rule of rules) {
+    if (new RegExp(rule.condition.regexFilter).test(page.url)) {
+      chrome.tabs.reload(page.tabId);
+      break;
+    }
+  }
 });
