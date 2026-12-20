@@ -1,5 +1,6 @@
 body {
-  width: 200px;
+  min-width: fit-content;
+  width: 250px;
 }
 
 .switch {
