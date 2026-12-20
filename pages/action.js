@@ -1,6 +1,6 @@
-const test = document.getElementById("test");
 const rules_div = document.getElementById("rules");
 const add_rule_btn = document.getElementById("add-rule");
+const clear_rules_btn = document.getElementById("clear-rules");
 
 let block_list = await chrome.runtime.sendMessage({type: "get-block-list"});
 
@@ -26,6 +26,7 @@ add_rule_btn.addEventListener("click", () => {
     rules_div.appendChild(document.createElement("input"));
 });
 
-test.addEventListener("click", async () => {
-  setBlockedList(["https://www.reddit.com/"]);
+clear_rules_btn.addEventListener("click", () => {
+  block_list = [];
+  setBlockedList(block_list);
 });
